@@ -144,7 +144,7 @@ body{
   border:1px solid #ffffff24;
   display:grid; gap:11px;
 }
-.save-head{display:grid; gap:2px; padding-inline-end:28px; min-width:0}
+.save-head{display:grid; gap:2px; padding-inline-start:30px; min-width:0}
 .save-head b{
   font-size:13px; color:#eaf2f4; line-height:1.6;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
