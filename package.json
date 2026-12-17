@@ -1,0 +1,11 @@
+{
+  "name": "emotional-intelligence-deck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:pptx": "node tools/build-pptx.mjs"
+  },
+  "dependencies": {
+    "pptxgenjs": "3.12.0"
+  }
+}

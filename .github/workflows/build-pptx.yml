@@ -1,0 +1,44 @@
+name: ساخت فایل PowerPoint
+
+# فایل PPTX را از همان کد چیدمان می‌سازد و در dist/ نگه می‌دارد تا لینک
+# دانلود مستقیم همیشه به آخرین نسخهٔ محتوا اشاره کند.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tools/**'
+      - 'package.json'
+      - '.github/workflows/build-pptx.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: نصب کتابخانه
+        run: npm install --no-audit --no-fund
+
+      - name: ساخت فایل
+        run: node tools/build-pptx.mjs
+
+      - name: ثبت فایل در مخزن
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          if git diff --staged --quiet; then
+            echo "فایل تغییری نداشت"
+          else
+            git commit -m "Rebuild deck pptx"
+            git push
+          fi

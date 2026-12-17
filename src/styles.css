@@ -1,0 +1,283 @@
+@font-face{
+  font-family:"Vazirmatn";
+  src:url("../assets/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Vazirmatn";
+  src:url("../assets/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight:700 900; font-style:normal; font-display:swap;
+}
+:root{
+  --ink:#152438; --navy:#101c2c; --navy2:#17283d; --paper:#f6f4ee;
+  --teal:#21a89a; --teal2:#dff4ef; --gold:#efb45b; --muted:#637286;
+  --line:#dce2e4; --pale:#eaf0f2;
+  --persian:"Vazirmatn","IRANSans","Vazir",Tahoma,"Arial",sans-serif;
+  --card-shadow:0 18px 44px #0b162433, 0 2px 6px #0b16241a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:radial-gradient(1200px 520px at 78% -6%,#1b3a4b 0,transparent 62%),linear-gradient(160deg,#0e1a28,#101c2c 46%,#0d2230);
+  color:#eaf2f4; font-family:var(--persian); display:flex; flex-direction:column; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- نوار بالا ---------- */
+.bar{
+  flex:none; display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:14px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));
+  border-bottom:1px solid #ffffff14;
+}
+.brand{display:flex; align-items:center; gap:11px; min-width:0}
+.brand-mark{
+  width:36px; height:36px; flex:none; border-radius:11px; display:grid; place-items:center;
+  background:linear-gradient(150deg,#21a89a,#6fd8bd); color:var(--navy); font-weight:900; font-size:17px;
+  box-shadow:0 6px 18px #21a89a4d;
+}
+.brand b{display:block; font-size:14.5px; line-height:1.5}
+.brand span{display:block; font-size:11.5px; color:#9db0be; margin-top:1px}
+
+.btn{
+  display:inline-flex; align-items:center; gap:8px; border:0; cursor:pointer;
+  font-family:inherit; font-size:14px; font-weight:700; border-radius:12px; padding:10px 16px;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn svg{width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.btn.primary{background:linear-gradient(160deg,#25b3a4,#1a8f85); color:#04191b; box-shadow:0 10px 26px #21a89a44}
+.btn.primary:hover{transform:translateY(-1px); box-shadow:0 14px 30px #21a89a59}
+.btn.primary:active{transform:translateY(0)}
+.btn.primary[disabled]{opacity:.65; cursor:progress; transform:none}
+.btn.primary.busy svg{animation:spin 1s linear infinite}
+.btn.ghost{background:#ffffff12; color:#cfe0e6; border:1px solid #ffffff1f; font-weight:400; font-size:13px; padding:9px 14px}
+.btn.ghost:hover{background:#ffffff1e; color:#fff}
+.btn.ghost.on{background:#21a89a2b; border-color:#21a89a66; color:#b9ece2}
+.btn.secondary{background:#ffffff14; color:#dce9ed; border:1px solid #ffffff2b; font-weight:700; font-size:13.5px; padding:9px 15px}
+.btn.secondary:hover{background:#ffffff22; color:#fff}
+.btn.secondary[disabled]{opacity:.65; cursor:progress; transform:none}
+.btn.secondary.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.status{
+  flex:none; margin:12px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+  padding:11px 15px; border-radius:12px; font-size:13px;
+  background:#21a89a1f; border:1px solid #21a89a3d; color:#b9ece2;
+}
+.status.err{background:#e7786126; border-color:#e7786159; color:#ffd9cf}
+.status.ok{background:#efb45b1f; border-color:#efb45b4d; color:#ffe6bd}
+
+/* ---------- صحنه ---------- */
+.stage{
+  flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; gap:14px;
+  padding:18px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));
+}
+.deck{
+  width:min(100%,calc((100dvh - 300px) * 1.7778));
+  aspect-ratio:16/9; position:relative;
+  border-radius:16px; overflow:hidden; box-shadow:var(--card-shadow);
+  background:var(--paper);
+  container-type:size;
+  --u:1px;
+  --u:calc(100cqw / 13.333);
+}
+.slide{position:absolute; inset:0; display:none}
+.slide.on{display:block; animation:fade .22s ease-out}
+.slide.mini{display:block}
+@keyframes fade{from{opacity:.55; transform:translateY(3px)} to{opacity:1; transform:none}}
+
+/* نقش‌های اصلی داخل اسلاید — با px بر اینچ، مقیاس‌پذیر */
+.slide .layer{position:absolute; inset:0}
+.el{position:absolute}
+.rnd{border-radius:8px}
+.circle{border-radius:50%; display:grid; place-items:center; font-weight:800; line-height:1}
+.tx{white-space:pre-wrap; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-start}
+.tx.mid{justify-content:center}
+.tx.bot{justify-content:flex-end}
+.tx b{font-weight:800}
+
+/* شکل‌های تزئینی اسلاید تیره */
+.orn{position:absolute; pointer-events:none}
+.deco-ring1,.deco-ring2,.deco-glow{border-radius:50%}
+
+/* پابرگ */
+.ft{position:absolute; font-size:calc(var(--u) * 9 / 72); display:flex; align-items:center; letter-spacing:.2px; overflow:hidden; white-space:nowrap}
+
+/* ---------- نوار بندانگشتی ---------- */
+.thumbs{
+  width:100%; display:flex; gap:9px; overflow-x:auto; padding:4px 2px 6px;
+  scroll-snap-type:x proximity; scrollbar-width:none;
+}
+.thumbs::-webkit-scrollbar{display:none}
+.thumb{
+  flex:none; width:104px; border:0; padding:0; cursor:pointer; background:transparent;
+  scroll-snap-align:center; font-family:inherit;
+}
+.thumb .frame{
+  display:block; aspect-ratio:16/9; border-radius:7px; overflow:hidden; position:relative;
+  outline:1.5px solid #ffffff21; outline-offset:0; transition:outline-color .18s, transform .18s;
+  background:var(--paper);
+}
+.thumb.on .frame{outline-color:var(--teal); transform:translateY(-2px)}
+.thumb .no{display:block; font-size:10.5px; color:#8fa5b2; margin-top:5px; text-align:center}
+.thumb.on .no{color:var(--teal)}
+.thumb .mini{position:absolute; inset:0; display:block; pointer-events:none}
+
+/* ---------- صفحه‌بندی ---------- */
+.pager{display:flex; align-items:center; gap:12px; color:#cbd8de}
+.nav{
+  width:38px; height:38px; border-radius:11px; border:1px solid #ffffff1f; background:#ffffff0f;
+  color:#eaf2f4; font-size:20px; line-height:1; cursor:pointer; font-family:inherit;
+  display:grid; place-items:center; transition:background .16s;
+}
+.nav:hover{background:#ffffff1c}
+.count{font-size:12.5px; min-width:56px; text-align:center; color:#9db0be}
+.progress{width:150px; height:4px; border-radius:99px; background:#ffffff1f; overflow:hidden}
+.progress i{display:block; height:100%; width:5%; background:linear-gradient(90deg,#21a89a,#6fd8bd); border-radius:99px; transition:width .2s}
+.hint{margin:0; font-size:11.5px; color:#7e93a1; text-align:center; max-width:520px; line-height:1.7}
+
+/* ---------- کارت ذخیرهٔ فایل ---------- */
+.save-panel{
+  position:relative; flex:none;
+  margin:12px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+  padding:14px 16px 15px; border-radius:14px;
+  background:linear-gradient(160deg,#ffffff14,#ffffff0a);
+  border:1px solid #ffffff24;
+  display:grid; gap:11px;
+}
+.save-head{display:grid; gap:2px; padding-inline-end:28px; min-width:0}
+.save-head b{
+  font-size:13px; color:#eaf2f4; line-height:1.6;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.save-head span{font-size:11px; color:#8fa5b2}
+.save-actions{display:flex; flex-wrap:wrap; gap:8px}
+.save-actions .btn{flex:1 1 auto; justify-content:center; text-decoration:none}
+.save-hint{margin:0; font-size:11.5px; line-height:1.8; color:#9db0be}
+
+/* پیوند ثابت https — در مرورگر درون‌برنامه‌ای هم واقعاً دانلود می‌شود */
+.save-direct{
+  display:grid; gap:3px; text-decoration:none; border-radius:10px; padding:9px 12px;
+  background:#21a89a1f; border:1px solid #21a89a3d; transition:background .16s;
+}
+.save-direct:hover{background:#21a89a33}
+.save-direct span{font-size:12px; font-weight:700; color:#b9ece2}
+.save-direct i{
+  font-style:normal; font-size:10.5px; color:#7e93a1;
+  direction:ltr; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.save-close{
+  position:absolute; inset-inline-start:10px; inset-block-start:10px;
+  width:26px; height:26px; display:grid; place-items:center; cursor:pointer;
+  font-family:inherit; font-size:16px; line-height:1; padding:0;
+  border-radius:8px; background:#ffffff12; border:1px solid #ffffff1f; color:#cfe0e6;
+}
+.save-close:hover{background:#ffffff20; color:#fff}
+
+/* ---------- پایین ---------- */
+.foot{
+  flex:none; padding:10px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  border-top:1px solid #ffffff10;
+}
+.facts{display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:center; font-size:11px; color:#7e93a1}
+.facts span::before{content:"◆"; color:var(--teal); font-size:7px; margin-inline-end:6px; vertical-align:1px}
+
+/* ---------- راهنمای نصب فونت ---------- */
+.fontbox{
+  margin:0 auto 12px; max-width:640px; border-radius:12px;
+  background:#ffffff0c; border:1px solid #ffffff17;
+}
+.fontbox summary{
+  cursor:pointer; padding:10px 14px; font-size:12.5px; color:#b9cbd4;
+  display:flex; align-items:center; gap:8px; list-style:none;
+}
+.fontbox summary::-webkit-details-marker{display:none}
+.fontbox summary::before{content:"▸"; color:var(--teal); font-size:10px; transition:transform .16s}
+.fontbox[open] summary::before{transform:rotate(90deg)}
+.fontbox summary:hover{color:#eaf2f4}
+.fontbox .body{padding:0 14px 14px; font-size:12px; line-height:1.9; color:#9db0be}
+.fontbox .body p{margin:0 0 8px}
+.fontbox .body p:last-child{margin-bottom:0}
+.fontbox .body b{color:#d6e4e9; font-weight:700}
+.fontbox .dl{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 12px}
+.fontbox .dl a{
+  display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+  font-size:11.5px; color:#b9ece2; background:#21a89a1f; border:1px solid #21a89a3d;
+  border-radius:9px; padding:7px 11px; transition:background .16s;
+}
+.fontbox .dl a:hover{background:#21a89a33}
+.fontbox ol{margin:0; padding-inline-start:18px}
+.fontbox ol li{margin-bottom:5px}
+.fontbox code{
+  font-family:ui-monospace,Menlo,monospace; font-size:10.5px; direction:ltr; display:inline-block;
+  background:#ffffff12; border-radius:4px; padding:1px 5px; color:#cfe0e6;
+}
+
+@media (max-width:700px){
+  .bar{flex-wrap:wrap}
+  .brand b{font-size:13.5px}
+  .btn.primary{width:100%; justify-content:center; padding:12px}
+  .actions{width:100%}
+  .deck{width:100%; border-radius:12px}
+  .progress{width:100px}
+}
+
+/* ---------- انتخاب پالت رنگ ---------- */
+.palette-bar{
+  width:100%; display:flex; align-items:center; justify-content:center; gap:12px;
+  flex-wrap:wrap; margin-bottom:2px;
+}
+.palette-title{font-size:11.5px; color:#8fa5b2}
+.swatches{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.swatch{
+  display:flex; align-items:center; gap:7px; cursor:pointer; font-family:inherit;
+  border-radius:99px; padding:5px 11px 5px 7px; font-size:11.5px; color:#cfe0e6;
+  background:#ffffff0f; border:1px solid #ffffff1c; transition:background .16s, border-color .16s, transform .16s;
+}
+.swatch:hover{background:#ffffff1a; transform:translateY(-1px)}
+.swatch.on{background:#ffffff1f; border-color:#ffffff4d; color:#fff}
+.swatch .dots{display:flex; gap:2px}
+.swatch .dot{width:11px; height:11px; border-radius:50%; display:block; box-shadow:0 0 0 1px #ffffff26 inset}
+
+/* ---------- ویرایشگر متن ---------- */
+.editor{
+  flex:none; margin:0 max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));
+  border-radius:14px; background:#ffffff0d; border:1px solid #ffffff1c; overflow:hidden;
+}
+.editor[hidden]{display:none}
+.editor-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:10px 14px; border-bottom:1px solid #ffffff14;
+}
+.editor-head b{display:block; font-size:13px; color:#eaf2f4}
+.editor-head span{display:block; font-size:11px; color:#8fa5b2; margin-top:2px}
+.editor-tools{display:flex; align-items:center; gap:7px}
+.mini-btn{
+  font-family:inherit; font-size:11.5px; cursor:pointer; border-radius:8px; padding:6px 10px;
+  background:#ffffff12; color:#cfe0e6; border:1px solid #ffffff1f; transition:background .16s;
+}
+.mini-btn:hover:not(:disabled){background:#ffffff20; color:#fff}
+.mini-btn:disabled{opacity:.45; cursor:default}
+.mini-btn.close{font-size:17px; line-height:1; padding:4px 9px 6px}
+
+.editor-fields{padding:8px 10px 12px; display:grid; gap:7px}
+.field label{
+  display:block; font-size:10.5px; color:#7e93a1; margin-bottom:3px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.field textarea{
+  width:100%; resize:vertical; font-family:var(--persian); font-size:13px; line-height:1.75;
+  min-height:38px; padding:8px 11px; border-radius:9px; color:#eaf2f4;
+  background:#0d1a28; border:1px solid #ffffff1f; direction:rtl;
+  transition:border-color .16s, background .16s;
+}
+.field textarea:focus{outline:none; border-color:var(--teal); background:#0f2030}
+.field.changed label{color:var(--gold)}
+.field.changed textarea{border-color:#efb45b80}
+
+/* نشان ویرایش روی اسلاید */
+.slide.on.editing .el.edit:hover{outline:calc(var(--u) * 0.02) dashed #21a89a; outline-offset:calc(var(--u) * 0.01); cursor:text}
+.slide.on.editing{user-select:none}
+@media (min-width:900px){
+  .stage{padding-top:22px}
+  .thumbs{justify-content:center}
+}
